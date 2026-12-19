@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 2564 · Logic Guide · Cards</title>
+<meta name="description" content="Fifty-two cards, a thousand different games.">
+<style>:root{--bg:#1c0a0a;--a1:#ef4444;--a2:#f5f5f4;--ink:#fef2f2;--paper:#331212}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--a2)}header{padding:2rem 1rem 1rem;text-align:center;background:radial-gradient(60rem 20rem at 50% -5rem,var(--paper),transparent)}
+.icon{font-size:3rem}.kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--a1);font-weight:700;font-size:.8rem}
+h1{margin:.2rem 0;font-size:clamp(1.6rem,5vw,2.6rem);overflow-wrap:break-word}.tag{color:var(--a1);font-weight:600}
+main{max-width:62rem;margin:0 auto;padding:1rem;display:grid;gap:1rem}
+section{background:var(--paper);border:1px solid color-mix(in srgb,var(--a1) 35%,transparent);border-radius:1rem;padding:1rem 1.2rem;min-width:0}
+button{background:var(--a1);color:#111;border:0;border-radius:.6rem;padding:.5rem .9rem;font-weight:700;cursor:pointer;margin:.2rem}
+button:hover{filter:brightness(1.1)}input,textarea,select{width:100%;padding:.55rem;border-radius:.5rem;border:1px solid var(--a2);background:var(--bg);color:var(--ink);margin:.3rem 0}
+label{display:block;margin:.4rem 0}input[type=range],input[type=number]{width:auto}
+.langbar{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}.langbar button[aria-pressed=true]{outline:3px solid var(--a2)}
+.fact{border-top:1px dashed color-mix(in srgb,var(--a1) 45%,transparent);padding:.6rem 0}.fact h3{margin:.2rem 0}
+.fav{background:transparent;color:var(--a1);font-size:1.1rem;padding:.1rem .4rem}
+.big{font-size:1.35rem;font-weight:700}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+.bar{display:block;height:1rem;background:var(--bg);border-radius:1rem;overflow:hidden;flex:1}.bar>span{display:block;height:100%;background:var(--a1)}
+.board{display:inline-block;border:3px solid var(--a2);margin:.5rem 0}.brow{display:flex}.sq{width:2rem;height:2rem;display:grid;place-items:center;font-size:1.4rem}
+.brow:nth-child(odd) .sq:nth-child(even),.brow:nth-child(even) .sq:nth-child(odd){background:color-mix(in srgb,var(--a2) 45%,var(--paper))}
+.sudoku{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;max-width:24rem}.sudoku input{text-align:center;padding:.4rem 0;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(3,4rem);gap:.4rem}.tiles button{height:4rem;font-size:1.4rem;margin:0}
+.maze{width:min(100%,22rem);height:auto}.maze line{stroke:var(--a1);stroke-width:3;stroke-linecap:round}.maze circle{fill:var(--a2)}
+.illusion{width:min(100%,26rem);height:auto}.illusion line,.illusion path{stroke:var(--ink);stroke-width:4;fill:none}.illusion .guide{stroke:var(--a1);stroke-width:2;stroke-dasharray:5}
+.track{display:flex;flex-wrap:wrap;gap:2px}.track span{width:1.7rem;height:1.7rem;display:grid;place-items:center;background:var(--bg);border-radius:.3rem;font-size:.75rem}
+.track .star{color:var(--a1)}.dist{display:flex;gap:.6rem;align-items:center}.dist>span:first-child{width:1.5rem;text-align:right}
+table{border-collapse:collapse}td,th{padding:.3rem .6rem;border:1px solid var(--a2)}footer{text-align:center;padding:1.5rem 1rem;opacity:.9}
+body[data-layout=scroll] main{max-width:44rem}body[data-layout=dashboard] main{grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
+body[data-layout=casefile] section{border-left:.5rem solid var(--a1);border-radius:.3rem}
+body[data-layout=timeline] section{border-radius:0 1.5rem 0 1.5rem}
+body[data-layout=steps] section{border-top:.5rem solid var(--a2)}
+@media(max-width:480px){.sq{width:1.6rem;height:1.6rem;font-size:1.1rem}.tiles{grid-template-columns:repeat(3,3.4rem)}}
+</style>
+</head>
+<body data-layout="steps">
+<header>
+<div class="icon" aria-hidden="true">🃏 🌱</div>
+<p class="kicker">ARA 2564 · 25xx</p>
+<h1><span id="roleName"></span> · <span id="themeName"></span></h1>
+<p class="tag" id="tagline"></p>
+<p id="intro"></p><p id="frame"></p>
+<nav class="langbar" aria-label="Language">
+<button data-lang="en">English</button><button data-lang="pt">Português</button><button data-lang="es">Español</button>
+</nav>
+</header>
+<main>
+<section aria-labelledby="challengeTitle"><h2 id="challengeTitle"></h2><p id="toolDesc"></p><div id="tool" data-tool="cartas"></div></section><section aria-labelledby="quizTitle"><h2 id="quizTitle"></h2><p id="score"></p><div id="quiz"></div></section><section aria-labelledby="factsTitle"><h2 id="factsTitle"></h2><input id="search" type="search"><div id="facts"></div></section><section aria-labelledby="notesTitle"><h2 id="notesTitle"></h2><textarea id="notes" rows="4"></textarea><p id="saved" aria-live="polite"></p></section>
+</main>
+<footer><p id="privacy"></p><p><a id="hubLink" href="https://github.com/allyxzs/ara2599"></a></p></footer>
+<script id="agent-data" type="application/json">{"repo": "ara2564", "num": 2564, "ui": {"en": {"facts": "Field facts", "search": "Search facts…", "quiz": "Quiz", "score": "Score", "check": "Check", "correct": "Correct!", "wrong": "Not quite.", "favourite": "Favourite", "notes": "My notes", "notesPh": "Write notes — saved only in this browser…", "saved": "Saved locally", "challenge": "Interactive challenge", "language": "Language", "privacy": "Local-first: favourites, notes, score and language live only in this browser. No account, no tracking.", "hub": "Family hub", "new": "New round", "result": "Result", "reveal": "Reveal", "start": "Start", "reset": "Reset", "moves": "Moves", "streak": "Streak", "round": "Round", "you": "You", "opponent": "Opponent", "draw": "Draw", "win": "You win!", "lose": "You lose.", "tie": "Tie.", "noFacts": "No facts match your search.", "answer": "Your answer", "tryAgain": "Try again", "wellDone": "Well done!"}, "pt": {"facts": "Fatos de campo", "search": "Buscar fatos…", "quiz": "Quiz", "score": "Pontos", "check": "Conferir", "correct": "Correto!", "wrong": "Não foi dessa vez.", "favourite": "Favorito", "notes": "Minhas notas", "notesPh": "Escreva notas — salvas só neste navegador…", "saved": "Salvo localmente", "challenge": "Desafio interativo", "language": "Idioma", "privacy": "Local-first: favoritos, notas, pontos e idioma vivem só neste navegador. Sem conta, sem rastreamento.", "hub": "Hub da família", "new": "Nova rodada", "result": "Resultado", "reveal": "Revelar", "start": "Começar", "reset": "Reiniciar", "moves": "Jogadas", "streak": "Sequência", "round": "Rodada", "you": "Você", "opponent": "Oponente", "draw": "Empate", "win": "Você venceu!", "lose": "Você perdeu.", "tie": "Empate.", "noFacts": "Nenhum fato combina com a busca.", "answer": "Sua resposta", "tryAgain": "Tente de novo", "wellDone": "Muito bem!"}, "es": {"facts": "Datos de campo", "search": "Buscar datos…", "quiz": "Cuestionario", "score": "Puntos", "check": "Comprobar", "correct": "¡Correcto!", "wrong": "No es esa.", "favourite": "Favorito", "notes": "Mis notas", "notesPh": "Escribe notas — guardadas solo en este navegador…", "saved": "Guardado localmente", "challenge": "Desafío interactivo", "language": "Idioma", "privacy": "Local-first: favoritos, notas, puntos e idioma viven solo en este navegador. Sin cuenta, sin rastreo.", "hub": "Centro de la familia", "new": "Nueva ronda", "result": "Resultado", "reveal": "Revelar", "start": "Empezar", "reset": "Reiniciar", "moves": "Movimientos", "streak": "Racha", "round": "Ronda", "you": "Tú", "opponent": "Oponente", "draw": "Empate", "win": "¡Ganaste!", "lose": "Perdiste.", "tie": "Empate.", "noFacts": "Ningún dato coincide con la búsqueda.", "answer": "Tu respuesta", "tryAgain": "Inténtalo de nuevo", "wellDone": "¡Muy bien!"}}, "theme": {"name": {"en": "Cards", "pt": "Cartas", "es": "Cartas"}, "tagline": {"en": "Fifty-two cards, a thousand different games.", "pt": "Cinquenta e duas cartas, mil jogos diferentes.", "es": "Cincuenta y dos cartas, mil juegos diferentes."}, "intro": {"en": "A simple deck of cards can become a trick-taking duel, a bluffing contest, a solitaire puzzle or a magic trick. Cards have travelled across cultures for centuries, changing suits and designs while keeping their playful core.", "pt": "Um simples baralho pode se tornar um duelo de vazas, uma disputa de blefe, um quebra-cabeça de paciência ou um truque de mágica. As cartas viajaram por culturas durante séculos, mudando naipes e desenhos sem perder sua essência lúdica.", "es": "Una simple baraja puede convertirse en un duelo de bazas, una competencia de faroles, un rompecabezas de solitario o un truco de magia. Las cartas han viajado por culturas durante siglos, cambiando palos y diseños sin perder su esencia lúdica."}, "facts": [{"title": {"en": "The 52-card deck", "pt": "O baralho de 52 cartas", "es": "La baraja de 52 cartas"}, "body": {"en": "The standard international deck has 52 cards: four suits of thirteen ranks each, from ace to king. Jokers are often added as extra cards, but they are not part of the basic 52.", "pt": "O baralho internacional padrão tem 52 cartas: quatro naipes de treze valores cada, do ás ao rei. Os curingas costumam ser acrescentados como cartas extras, mas não fazem parte das 52 básicas.", "es": "La baraja internacional estándar tiene 52 cartas: cuatro palos de trece valores cada uno, del as al rey. Los comodines suelen añadirse como cartas extra, pero no forman parte de las 52 básicas."}}, {"title": {"en": "French suits", "pt": "Naipes franceses", "es": "Palos franceses"}, "body": {"en": "Hearts, diamonds, clubs and spades are known as French suits, developed in France in the fifteenth century. Their simple stencil-friendly shapes made cards cheaper to print and helped the design spread worldwide.", "pt": "Copas, ouros, paus e espadas são conhecidos como naipes franceses, desenvolvidos na França no século XV. Suas formas simples, fáceis de imprimir com moldes, baratearam a produção e ajudaram o desenho a se espalhar pelo mundo.", "es": "Corazones, diamantes, tréboles y picas se conocen como palos franceses, desarrollados en Francia en el siglo XV. Sus formas simples, fáciles de imprimir con plantillas, abarataron la producción y ayudaron a que el diseño se extendiera por el mundo."}}, {"title": {"en": "Tarot was a game first", "pt": "O tarô foi primeiro um jogo", "es": "El tarot fue primero un juego"}, "body": {"en": "Tarot cards were created in fifteenth-century Italy for a trick-taking game, long before their later association with fortune-telling. Tarot games are still played competitively in several European countries.", "pt": "As cartas de tarô foram criadas na Itália do século XV para um jogo de vazas, muito antes de sua associação posterior com a adivinhação. Jogos de tarô ainda são disputados competitivamente em vários países europeus.", "es": "Las cartas del tarot se crearon en la Italia del siglo XV para un juego de bazas, mucho antes de su asociación posterior con la adivinación. Los juegos de tarot todavía se disputan competitivamente en varios países europeos."}}, {"title": {"en": "Bridge and the bidding battle", "pt": "Bridge e a batalha dos lances", "es": "Bridge y la batalla de las subastas"}, "body": {"en": "Contract bridge, developed by Harold Vanderbilt in 1925, is played by two partnerships who first bid for the right to name the trump suit and the number of tricks they promise to win. The bidding itself is a coded conversation between partners.", "pt": "O bridge de contrato, desenvolvido por Harold Vanderbilt em 1925, é jogado por duas duplas que primeiro fazem lances pelo direito de escolher o naipe de trunfo e o número de vazas que prometem vencer. Os próprios lances são uma conversa codificada entre parceiros.", "es": "El bridge de contrato, desarrollado por Harold Vanderbilt en 1925, lo juegan dos parejas que primero pujan por el derecho a elegir el palo de triunfo y el número de bazas que prometen ganar. La propia subasta es una conversación codificada entre compañeros."}}, {"title": {"en": "The royal flush", "pt": "O royal flush", "es": "La escalera real"}, "body": {"en": "In poker, a royal flush — ace, king, queen, jack and ten of the same suit — is the highest-ranking hand in standard rankings. It is also the rarest of the classic five-card hands.", "pt": "No pôquer, o royal flush — ás, rei, dama, valete e dez do mesmo naipe — é a mão mais alta na classificação padrão. Também é a mais rara das mãos clássicas de cinco cartas.", "es": "En el póker, la escalera real —as, rey, dama, jota y diez del mismo palo— es la mano más alta en la clasificación estándar. También es la más rara de las manos clásicas de cinco cartas."}}, {"title": {"en": "Hanafuda flower cards", "pt": "Hanafuda, as cartas de flores", "es": "Hanafuda, las cartas de flores"}, "body": {"en": "Japan's hanafuda deck has 48 cards in twelve suits, one for each month, decorated with flowers and seasonal images. The best-known hanafuda game, koi-koi, is about collecting matching sets of cards.", "pt": "O baralho japonês hanafuda tem 48 cartas em doze naipes, um para cada mês, decorados com flores e imagens das estações. O jogo de hanafuda mais conhecido, o koi-koi, consiste em colecionar conjuntos de cartas combinadas.", "es": "La baraja japonesa hanafuda tiene 48 cartas en doce palos, uno por cada mes, decorados con flores e imágenes de las estaciones. El juego de hanafuda más conocido, el koi-koi, consiste en coleccionar conjuntos de cartas que coinciden."}}], "quiz": [{"q": {"en": "How many cards are in a standard deck, without jokers?", "pt": "Quantas cartas há em um baralho padrão, sem os curingas?", "es": "¿Cuántas cartas hay en una baraja estándar, sin comodines?"}, "options": {"en": ["48", "52", "56"], "pt": ["48", "52", "56"], "es": ["48", "52", "56"]}, "answer": 1, "why": {"en": "Four suits of thirteen ranks each make 4 × 13 = 52 cards.", "pt": "Quatro naipes de treze valores cada somam 4 × 13 = 52 cartas.", "es": "Cuatro palos de trece valores cada uno suman 4 × 13 = 52 cartas."}}, {"q": {"en": "Which is the highest-ranking hand in standard poker rankings?", "pt": "Qual é a mão mais alta na classificação padrão do pôquer?", "es": "¿Cuál es la mano más alta en la clasificación estándar del póker?"}, "options": {"en": ["Four of a kind", "Full house", "Royal flush"], "pt": ["Quadra", "Full house", "Royal flush"], "es": ["Póker (cuatro iguales)", "Full house", "Escalera real"]}, "answer": 2, "why": {"en": "A royal flush — ace through ten of one suit — outranks every other standard poker hand.", "pt": "O royal flush — do ás ao dez de um mesmo naipe — supera todas as outras mãos padrão do pôquer.", "es": "La escalera real —del as al diez de un mismo palo— supera a todas las demás manos estándar del póker."}}, {"q": {"en": "What were tarot cards originally created for?", "pt": "Para que as cartas de tarô foram criadas originalmente?", "es": "¿Para qué se crearon originalmente las cartas del tarot?"}, "options": {"en": ["A trick-taking card game", "Fortune-telling", "Teaching children to count"], "pt": ["Um jogo de cartas de vazas", "Adivinhação", "Ensinar crianças a contar"], "es": ["Un juego de cartas de bazas", "La adivinación", "Enseñar a contar a los niños"]}, "answer": 0, "why": {"en": "Tarot began in fifteenth-century Italy as a trick-taking game; its use in fortune-telling came later.", "pt": "O tarô começou na Itália do século XV como um jogo de vazas; seu uso na adivinhação veio depois.", "es": "El tarot comenzó en la Italia del siglo XV como un juego de bazas; su uso en la adivinación llegó después."}}]}, "role": {"en": "Logic Guide", "pt": "Guia de Lógica", "es": "Guía de Lógica"}, "frame": {"en": "Start simple and playful: small steps, clear examples and confidence to keep going.", "pt": "Comece simples e brincando: passos pequenos, exemplos claros e confiança para continuar.", "es": "Empieza simple y jugando: pasos pequeños, ejemplos claros y confianza para seguir."}, "toolTitle": {"en": "Higher or lower?", "pt": "Maior ou menor?", "es": "¿Mayor o menor?"}, "toolDesc": {"en": "Guess whether the next card beats the current one.", "pt": "Adivinhe se a próxima carta supera a atual.", "es": "Adivina si la siguiente carta supera a la actual."}, "toolJs": "\nconst suits=[\"♠\",\"♥\",\"♦\",\"♣\"],ranks=[\"A\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"J\",\"Q\",\"K\"];\nlet cur=1+Math.floor(Math.random()*13),streak=0,best=+(localStorage.getItem(NS+\"best\")||0);\nfunction draw(msg=\"\"){el.innerHTML=`<p class=\"big card\">${ranks[cur-1]}${suits[Math.floor(Math.random()*4)]}<\/p>\n<button id=\"th\">⬆<\/button> <button id=\"tl\">⬇<\/button><p aria-live=\"polite\">${msg} ${t.streak}: ${streak} · ★ ${best}<\/p>`;\nconst guess=hi=>{let nxt;do{nxt=1+Math.floor(Math.random()*13);}while(nxt===cur);const ok=hi?nxt>cur:nxt<cur;\nstreak=ok?streak+1:0;best=Math.max(best,streak);localStorage.setItem(NS+\"best\",best);cur=nxt;draw(ok?\"✅ \"+t.correct:\"❌ \"+t.wrong);};\nel.querySelector(\"#th\").onclick=()=>guess(true);el.querySelector(\"#tl\").onclick=()=>guess(false);}\ndraw();\n"}</script>
+<script>
+const DATA=JSON.parse(document.getElementById("agent-data").textContent);
+const NS=DATA.repo+":";
+let lang=localStorage.getItem(NS+"lang")||"en"; if(!DATA.ui[lang])lang="en";
+let favs=new Set(JSON.parse(localStorage.getItem(NS+"favs")||"[]"));
+let score=+(localStorage.getItem(NS+"score")||0);
+const $=s=>document.querySelector(s);
+function render(){
+ const t=DATA.ui[lang];document.documentElement.lang={en:"en",pt:"pt-BR",es:"es"}[lang];
+ document.title=`ARA ${DATA.num} · ${DATA.role[lang]} · ${DATA.theme.name[lang]}`;
+ $("#roleName").textContent=DATA.role[lang];$("#themeName").textContent=DATA.theme.name[lang];
+ $("#tagline").textContent=DATA.theme.tagline[lang];$("#intro").textContent=DATA.theme.intro[lang];
+ $("#frame").textContent=DATA.frame[lang];
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false"));
+ $("#factsTitle").textContent=t.facts;$("#search").placeholder=t.search;$("#search").setAttribute("aria-label",t.search);
+ $("#quizTitle").textContent=t.quiz;$("#score").textContent=t.score+": "+score;
+ $("#challengeTitle").textContent=t.challenge+" · "+DATA.toolTitle[lang];$("#toolDesc").textContent=DATA.toolDesc[lang];
+ $("#notesTitle").textContent=t.notes;$("#notes").placeholder=t.notesPh;$("#privacy").textContent=t.privacy;
+ $("#hubLink").textContent=t.hub+" · ARA 2599";
+ renderFacts("");renderQuiz();
+ const el=$("#tool");el.innerHTML="";(new Function("el","t","lang","NS",DATA.toolJs))(el,t,lang,NS);
+}
+function renderFacts(q){
+ const t=DATA.ui[lang];const list=DATA.theme.facts.map((f,i)=>({f,i}))
+  .filter(({f})=>!q||(f.title[lang]+" "+f.body[lang]).toLowerCase().includes(q.toLowerCase()));
+ $("#facts").innerHTML=list.length?list.map(({f,i})=>`<article class="fact"><h3>${f.title[lang]}
+  <button class="fav" data-fav="${i}" aria-label="${t.favourite}" aria-pressed="${favs.has(i)}">${favs.has(i)?"★":"☆"}</button></h3><p>${f.body[lang]}</p></article>`).join("")
+  :`<p>${t.noFacts}</p>`;
+ document.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{const i=+b.dataset.fav;
+  favs.has(i)?favs.delete(i):favs.add(i);localStorage.setItem(NS+"favs",JSON.stringify([...favs]));renderFacts($("#search").value);});
+}
+function renderQuiz(){
+ const t=DATA.ui[lang];
+ $("#quiz").innerHTML=DATA.theme.quiz.map((q,qi)=>`<fieldset><legend>${q.q[lang]}</legend>
+  ${q.options[lang].map((o,oi)=>`<label><input type="radio" name="q${qi}" value="${oi}" style="width:auto"> ${o}</label>`).join("")}
+  <button data-quiz="${qi}">${t.check}</button><p id="qo${qi}" aria-live="polite"></p></fieldset>`).join("");
+ document.querySelectorAll("[data-quiz]").forEach(b=>b.onclick=()=>{const qi=+b.dataset.quiz;
+  const sel=document.querySelector(`input[name=q${qi}]:checked`);const out=$("#qo"+qi);
+  if(!sel){out.textContent=t.tryAgain;return;}
+  if(+sel.value===DATA.theme.quiz[qi].answer){score+=10;localStorage.setItem(NS+"score",score);
+   $("#score").textContent=t.score+": "+score;out.textContent="✅ "+t.correct+" "+DATA.theme.quiz[qi].why[lang];}
+  else out.textContent="❌ "+t.wrong+" "+DATA.theme.quiz[qi].why[lang];});
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem(NS+"lang",lang);render();});
+$("#search").addEventListener("input",e=>renderFacts(e.target.value));
+const notes=$("#notes");notes.value=localStorage.getItem(NS+"notes")||"";
+notes.addEventListener("input",()=>{localStorage.setItem(NS+"notes",notes.value);$("#saved").textContent=DATA.ui[lang].saved+" ✓";});
+render();
+</script>
+</body>
+</html>
